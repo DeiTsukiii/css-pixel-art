@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art to CSS Box-Shadow Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>CSS Box-Shadow Pixel Art</h1>
+    <p>Draw, import an image, and export everything as a single CSS property.</p>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-group">
+                <label>Grid Size</label>
+                <select id="grid-size-select">
+                    <option value="16" selected>16 x 16</option>
+                    <option value="32">32 x 32</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Tool & Color</label>
+                <div class="color-picker-wrapper">
+                    <input type="color" id="color-picker" value="#6366f1">
+                    <select id="tool-select">
+                        <option value="draw">Pencil</option>
+                        <option value="erase">Eraser</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Import an Image</label>
+                <input type="file" id="image-loader" accept="image/*">
+            </div>
+
+            <button id="btn-clear" style="margin-top: auto; background: #ef4444;">Clear All</button>
+            <button id="btn-generate" style="background: #10b981;">Generate CSS</button>
+        </div>
+
+        <div class="grid-wrapper">
+            <div id="pixel-grid"></div>
+        </div>
+    </div>
+
+    <div class="output-box">
+        <label>Generated Output</label>
+        <div class="content-gen">
+            <div class="text-gen">
+                <textarea id="css-output" readonly placeholder="Click 'Generate CSS' to see the magic happen..."></textarea>
+                <button id="btn-copy" style="margin-top: 10px; width: 100%;">Copy to Clipboard</button>
+            </div>
+
+            <div class="preview-container">
+                <label>Live Preview</label>
+                <div class="preview-stage">
+                    <div id="css-target"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
